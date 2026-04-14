@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Writing Benchmark Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <!-- 页面顶部：品牌展示和导航入口 -->
+    <header class="hero">
+      <nav class="topbar">
+        <div class="brand">
+          <span class="brand-mark">AW</span>
+          <div>
+            <p class="eyebrow">Research Demo</p>
+            <h1>AI Writing Benchmark</h1>
+          </div>
+        </div>
+        <div class="nav-links">
+          <a href="#dashboard">Dashboard</a>
+          <a href="#simulation">Scenario Simulation</a>
+        </div>
+      </nav>
+
+      <section class="hero-content">
+        <div class="hero-copy">
+          <p class="eyebrow">Top AI Models Comparison</p>
+          <h2>Compare the Writing Performance of Leading AI Models</h2>
+          <p class="hero-text">
+            Evaluate leading AI tools across writing tasks through completion time,
+            quality score, cognitive load, and scenario-based output comparison.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#dashboard">View Dashboard</a>
+            <a class="button secondary" href="#simulation">Open Simulation</a>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <p class="panel-label">Live Snapshot</p>
+          <div class="mini-grid">
+            <article class="mini-card">
+              <span>Fastest</span>
+              <strong>Claude 3.7</strong>
+              <small>4.8 min avg</small>
+            </article>
+            <article class="mini-card accent">
+              <span>Best Quality</span>
+              <strong>GPT-5</strong>
+              <small>9.3 / 10</small>
+            </article>
+            <article class="mini-card">
+              <span>Lowest Load</span>
+              <strong>Gemini 2.5</strong>
+              <small>2.1 / 5</small>
+            </article>
+            <article class="mini-card warm">
+              <span>Most Balanced</span>
+              <strong>DeepSeek</strong>
+              <small>Stable across tasks</small>
+            </article>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <!-- 仪表盘区域：汇总核心指标和模型对比结果 -->
+      <section class="section" id="dashboard">
+          <div class="section-heading">
+          <p class="eyebrow">1. Dashboard</p>
+          <h3>Overview</h3>
+          <p>Show key comparison results for all AI models across writing tasks.</p>
+        </div>
+
+        <div class="metrics-grid">
+          <article class="metric-card">
+            <span class="metric-label">Average Task Completion Time</span>
+            <strong>5.6 min</strong>
+            <p>GPT-5 delivers the strongest quality on complex tasks, while Claude 3.7 responds the fastest overall.</p>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Average Quality Score</span>
+            <strong>8.9 / 10</strong>
+            <p>Measured by structure, clarity, language quality, coherence, and practical usability.</p>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Average Cognitive Load</span>
+            <strong>2.4 / 5</strong>
+            <p>Lower cognitive load means the response is easier to use directly with fewer manual revisions.</p>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel comparison-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">1.2 Comparison Panel</p>
+                <h4>Task-Based Difference</h4>
+              </div>
+              <span class="badge">Top 4 Models</span>
+            </div>
+
+            <div class="task-list">
+              <div class="task-row">
+                <div class="task-meta">
+                  <strong>Academic Summary</strong>
+                  <span>Complex information synthesis</span>
+                </div>
+                <div class="score-track">
+                  <div class="score-bar gpt" style="width: 92%;">GPT-5</div>
+                  <div class="score-bar claude" style="width: 88%;">Claude 3.7</div>
+                  <div class="score-bar gemini" style="width: 81%;">Gemini 2.5</div>
+                  <div class="score-bar deepseek" style="width: 78%;">DeepSeek</div>
+                </div>
+              </div>
+
+              <div class="task-row">
+                <div class="task-meta">
+                  <strong>Marketing Copy</strong>
+                  <span>Creative expression and conversion focus</span>
+                </div>
+                <div class="score-track">
+                  <div class="score-bar claude" style="width: 90%;">Claude 3.7</div>
+                  <div class="score-bar gpt" style="width: 87%;">GPT-5</div>
+                  <div class="score-bar gemini" style="width: 79%;">Gemini 2.5</div>
+                  <div class="score-bar deepseek" style="width: 76%;">DeepSeek</div>
+                </div>
+              </div>
+
+              <div class="task-row">
+                <div class="task-meta">
+                  <strong>Business Email</strong>
+                  <span>Efficiency, accuracy, and professionalism</span>
+                </div>
+                <div class="score-track">
+                  <div class="score-bar deepseek" style="width: 89%;">DeepSeek</div>
+                  <div class="score-bar gpt" style="width: 85%;">GPT-5</div>
+                  <div class="score-bar claude" style="width: 83%;">Claude 3.7</div>
+                  <div class="score-bar gemini" style="width: 80%;">Gemini 2.5</div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel chart-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">1.3 Data Visualisation Area</p>
+                <h4>Performance Dashboard</h4>
+              </div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-header">
+                <span>Overall Radar Snapshot</span>
+                <span>Quality / Speed / Stability</span>
+              </div>
+              <div class="radar-visual">
+                <div class="radar-ring ring-1"></div>
+                <div class="radar-ring ring-2"></div>
+                <div class="radar-ring ring-3"></div>
+                <div class="radar-shape shape-a"></div>
+                <div class="radar-shape shape-b"></div>
+                <div class="radar-shape shape-c"></div>
+              </div>
+            </div>
+
+            <div class="chart-card bars">
+              <div class="chart-header">
+                <span>Average Completion Time</span>
+                <span>Unit: minutes</span>
+              </div>
+              <div class="column-chart">
+                <div class="column-item">
+                  <div class="column gpt-height"></div>
+                  <span>GPT-5</span>
+                </div>
+                <div class="column-item">
+                  <div class="column claude-height"></div>
+                  <span>Claude</span>
+                </div>
+                <div class="column-item">
+                  <div class="column gemini-height"></div>
+                  <span>Gemini</span>
+                </div>
+                <div class="column-item">
+                  <div class="column deepseek-height"></div>
+                  <span>DeepSeek</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <article class="panel recommendation-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">1.4 Recommendation</p>
+              <h4>Best Tool by Task Type</h4>
+            </div>
+            <span class="badge">Recommendation Engine</span>
+          </div>
+
+          <div class="recommend-layout">
+            <div class="recommend-form">
+              <label for="taskType">Task Type</label>
+              <select id="taskType" name="taskType">
+                <option>Academic Writing</option>
+                <option>Marketing Content</option>
+                <option>Business Communication</option>
+                <option>Creative Storytelling</option>
+              </select>
+
+              <label for="taskNeed">Task Description</label>
+              <textarea id="taskNeed" name="taskNeed" rows="5" placeholder="Example: Generate a formal and well-structured executive summary for a business report."></textarea>
+
+              <button class="button primary" type="button">Recommend Best Tool</button>
+            </div>
+
+            <div class="recommend-result">
+              <p class="result-tag">Suggested Result</p>
+              <h5>GPT-5 is the best fit</h5>
+              <p>
+                Best suited to tasks that require structured output, strong reasoning,
+                and high-quality language organisation, especially academic and analytical writing.
+              </p>
+
+              <div class="result-points">
+                <div>
+                  <span>Quality</span>
+                  <strong>9.3 / 10</strong>
+                </div>
+                <div>
+                  <span>Speed</span>
+                  <strong>5.4 min</strong>
+                </div>
+                <div>
+                  <span>Load</span>
+                  <strong>2.3 / 5</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 场景模拟区域：输入提示词并查看模型输出排名 -->
+      <section class="section" id="simulation">
+        <div class="section-heading">
+          <p class="eyebrow">2. Scenario Simulation Page</p>
+          <h3>Planning Function</h3>
+          <p>Enter a prompt, simulate outputs from four AI models, and rank their writing results.</p>
+        </div>
+
+        <div class="simulation-layout">
+          <article class="panel simulation-input">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Prompt Input</p>
+                <h4>Scenario Setup</h4>
+              </div>
+            </div>
+
+            <label for="prompt">User Prompt</label>
+            <textarea id="prompt" rows="7" placeholder="Write a concise product launch email for a new AI writing assistant, targeting startup founders."></textarea>
+
+            <div class="input-actions">
+              <button class="button primary" type="button">Run Simulation</button>
+              <button class="button ghost" type="button">Reset</button>
+            </div>
+          </article>
+
+          <article class="panel ranking-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Ranking Result</p>
+                <h4>Model Leaderboard</h4>
+              </div>
+            </div>
+
+            <div class="leaderboard">
+              <div class="leaderboard-item first">
+                <span>#1</span>
+                <strong>GPT-5</strong>
+                <small>Best structure + strongest persuasive tone</small>
+              </div>
+              <div class="leaderboard-item">
+                <span>#2</span>
+                <strong>Claude 3.7</strong>
+                <small>Natural language flow, slightly less concise</small>
+              </div>
+              <div class="leaderboard-item">
+                <span>#3</span>
+                <strong>Gemini 2.5</strong>
+                <small>Clear but more generic CTA wording</small>
+              </div>
+              <div class="leaderboard-item">
+                <span>#4</span>
+                <strong>DeepSeek</strong>
+                <small>Efficient output, lower stylistic variation</small>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="results-grid">
+          <article class="result-card top">
+            <div class="result-head">
+              <span class="rank-chip">Rank 1</span>
+              <h5>GPT-5</h5>
+            </div>
+            <p>
+              Subject: Meet the AI Writing Assistant Built for Fast-Moving Founders
+            </p>
+            <p>
+              Launch sharper emails, investor updates, and product messaging in minutes.
+              Our AI writing assistant helps startup teams turn rough ideas into polished copy with speed and clarity.
+            </p>
+          </article>
+
+          <article class="result-card">
+            <div class="result-head">
+              <span class="rank-chip secondary-chip">Rank 2</span>
+              <h5>Claude 3.7</h5>
+            </div>
+            <p>
+              Subject: Write Better Startup Content Without Slowing Down
+            </p>
+            <p>
+              From founder updates to launch announcements, this assistant helps your team create concise,
+              high-quality writing while keeping your brand tone consistent.
+            </p>
+          </article>
+
+          <article class="result-card">
+            <div class="result-head">
+              <span class="rank-chip tertiary-chip">Rank 3</span>
+              <h5>Gemini 2.5</h5>
+            </div>
+            <p>
+              Subject: A Smarter Way to Draft Startup Emails
+            </p>
+            <p>
+              Save time writing campaign emails and internal updates with an assistant designed to generate
+              clean first drafts for busy startup teams.
+            </p>
+          </article>
+
+          <article class="result-card">
+            <div class="result-head">
+              <span class="rank-chip muted-chip">Rank 4</span>
+              <h5>DeepSeek</h5>
+            </div>
+            <p>
+              Subject: Improve Writing Efficiency for Your Startup Team
+            </p>
+            <p>
+              Generate fast, practical email drafts for product launches and stakeholder communication,
+              with a focus on speed and simplicity.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
