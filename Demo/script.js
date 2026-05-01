@@ -163,6 +163,7 @@ function renderAll() {
   renderMatrix(ranked);
   renderCharts(ranked);
   renderPreview(ranked);
+  postRenderMotion();
 }
 
 function renderSummary(ranked, taskType) {
@@ -393,17 +394,12 @@ function scoreCell(value) {
 
 function renderPreview(ranked) {
   resultsGrid.innerHTML = ranked.map((model, index) => `
-    <button class="preview-card ${index === 0 ? "best" : ""} ${model.name === selectedModelName ? "is-selected" : ""}" type="button" data-model="${model.name}">
-      ${model.name === selectedModelName ? `<span class="selected-label">Selected</span>` : ""}
+    <article class="preview-card" aria-label="${model.name} scenario preview score">
       <h3>${index + 1}. ${model.shortName}</h3>
       <span class="score-value">${model.total.toFixed(1)} / 10</span>
       <p>${model.sample}</p>
-    </button>
+    </article>
   `).join("");
-
-  resultsGrid.querySelectorAll("[data-model]").forEach((card) => {
-    card.addEventListener("click", () => selectModel(card.dataset.model));
-  });
 }
 
 function selectModel(modelName) {
@@ -412,6 +408,7 @@ function selectModel(modelName) {
   renderModelDetail(currentRankedModels);
   renderPreview(currentRankedModels);
   syncSelectedVisuals();
+  postRenderMotion();
 }
 
 function syncSelectedVisuals() {
@@ -465,6 +462,50 @@ function resetSimulation() {
   renderAll();
 }
 
+
+let revealObserver;
+
+function postRenderMotion() {
+  window.requestAnimationFrame(() => {
+    animateScoreBars();
+    setupRevealMotion();
+  });
+}
+
+function animateScoreBars() {
+  const bars = document.querySelectorAll(".score-bar, .detail-bar, .dimension-bar, .visual-bar");
+  bars.forEach((bar, index) => {
+    const finalWidth = bar.style.width || "0%";
+    bar.style.width = "0%";
+    window.setTimeout(() => {
+      bar.style.width = finalWidth;
+    }, 40 + index * 18);
+  });
+}
+
+function setupRevealMotion() {
+  const revealTargets = document.querySelectorAll(".control-panel, .results-panel, .panel, .chart-card, .dimension-row, .preview-card");
+
+  if (!revealObserver) {
+    revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+  }
+
+  revealTargets.forEach((target, index) => {
+    if (target.dataset.revealRegistered === "true") return;
+    target.classList.add("reveal-item");
+    target.style.transitionDelay = `${Math.min(index * 35, 220)}ms`;
+    target.dataset.revealRegistered = "true";
+    revealObserver.observe(target);
+  });
+}
+
 recommendButton.addEventListener("click", renderAll);
 runSimulationButton.addEventListener("click", runPrompt);
 resetSimulationButton.addEventListener("click", resetSimulation);
@@ -479,6 +520,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 function hideIntro() {
+  if (introScreen.classList.contains("is-hidden")) return;
   introScreen.classList.add("is-hidden");
   document.body.classList.remove("intro-open");
 }
